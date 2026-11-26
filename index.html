@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Асық ату тренажері</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Nunito:wght@400;600;700;800&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+ <b data-t="brand">Асық ату</b>
+ <div class="links"><a href="#alippe" data-t="nAlippe">Әліппе</a><a href="#simulator" data-t="nSim">Симулятор</a><a href="#viktorina" data-t="nQuiz">Викторина</a><a href="#oiyndar" class="play" data-t="nGames">Ойындар</a><a href="#tajiribe" data-t="nExp">Тәжірибе</a><a href="#tarih" data-t="nHist">Тарих</a><a href="#jinaq" data-t="nJinaq">Жинақ</a></div>
+ <div class="tools"><a href="#jinaq" class="ptsb" id="ptsBadge">0</a><div class="lang" id="langSw"><button data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button><button data-l="en">ENG</button></div><button class="snd" id="sndBtn" data-t="sndOn">Дыбыс қосулы</button></div>
+</div></nav>
+
+<!-- ================= MAIN ================= -->
+<div class="view" id="v-main">
+<header class="band hero orn-bg">
+ <div class="wrap">
+  <div>
+   <h1 data-t="heroT">Асық ату — ойнап үйренетін тренажер</h1>
+   <p class="lead" data-t="heroL"></p>
+   <div class="mods"><a class="g" href="#oiyndar" data-t="ctaPlay">Ойын таңдау</a><a href="#alippe" data-t="ctaLearn">Әліппеден бастау</a></div>
+  </div>
+  <div class="hstage earth" id="hstage" role="img"><div class="ring"></div></div>
+ </div>
+</header>
+
+<section class="band" id="oiyndar">
+ <div class="wrap">
+  <div class="sec-head"><h2 data-t="gamesT">Ойындар</h2><p data-t="gamesL"></p></div>
+  <div class="ghub" id="ghub"></div>
+ </div>
+</section>
+
+<section class="band alt" id="alippe">
+ <div class="wrap">
+  <div class="sec-head"><h2 data-t="alT">Ойын әліппесі</h2><p data-t="alL"></p></div>
+  <div class="grid5" id="cards"></div>
+  <div class="explain">
+   <div class="sec-head" style="margin:44px 0 18px"><h2 style="font-size:clamp(26px,3.4vw,36px)" data-t="flipT"></h2><p data-h="flipL"></p></div>
+   <div class="flipw">
+    <figure class="flipfig earth"><span class="vl" data-t="sideCut"></span><div id="flipSvg"></div></figure>
+    <figure class="flipfig earth"><span class="vl" id="v3l" data-t="v3d"></span><div id="flipTop"></div><button id="faceBtn" class="facebtn" hidden></button></figure>
+    <div class="flipinfo"><h3 id="flipName"></h3><p id="flipTxt"></p><div class="fbtns" id="fbtns"></div></div>
+   </div>
+   <div class="steps" id="steps"></div>
+  </div>
+  <div class="terms" id="terms"></div>
+  <p class="note" data-t="note"></p>
+ </div>
+</section>
+
+<section class="band" id="simulator">
+ <div class="wrap">
+  <div class="sec-head"><h2 data-t="simT"></h2><p data-t="simL"></p></div>
+  <div class="sim">
+   <div>
+    <div class="stage earth"><div class="ring"></div><div id="die" aria-hidden="true"></div><div class="res" id="res" aria-live="polite"></div></div>
+    <div class="ctrl" id="simCtrl">
+     <button class="main" id="spin" data-t="spin"></button><button id="x10" data-t="x10"></button><button id="x100" data-t="x100"></button><button id="reset" data-t="reset"></button>
+    </div>
+   </div>
+   <div>
+    <div class="total"><div><b id="tot">0</b> <span data-t="throws"></span></div><div><b id="streak">—</b> <span data-t="sinceOmpa"></span></div></div>
+    <div class="bars" id="bars"></div>
+    <div class="legend"><span><i style="background:var(--sky)"></i><span data-t="real"></span></span><span><i style="background:var(--gold)"></i><span data-t="expected"></span></span></div>
+    <div class="hist" id="hist"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="viktorina">
+ <div class="wrap">
+  <div class="sec-head"><h2 data-t="qT"></h2><p data-t="qL"></p></div>
+  <div class="quiz" id="quiz"></div>
+ </div>
+</section>
+
+<section class="band" id="tajiribe">
+ <div class="wrap">
+  <div class="sec-head"><h2 data-t="eT"></h2><p data-t="eL"></p></div>
+  <div class="exp">
+   <div>
+    <ol class="rules" data-h="eSteps"></ol>
+    <div class="tally" id="tally" style="margin-top:16px"></div>
+    <div class="ctrl"><button id="eUndo" data-t="eUndo"></button><button id="eReset" data-t="eReset"></button><button id="eCopy" data-t="eCopy"></button></div>
+   </div>
+   <div>
+    <div class="total"><div><b id="eTot">0</b> <span data-t="eTotal"></span></div></div>
+    <div class="legend" id="eLeg"></div>
+    <div class="cmpbars" id="eBars" style="margin-top:12px"></div>
+    <div class="concl" id="eConc"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="tarih">
+ <div class="wrap">
+  <div class="sec-head"><h2 data-t="hT"></h2><p data-t="hL"></p></div>
+  <div class="hgrid">
+   <div class="tl" id="tl"></div>
+   <aside class="hside"><div class="pic3 earth" id="hpic"></div><p class="small" id="hendMsg" hidden></p></aside>
+  </div>
+  <div id="hEnd" style="height:2px"></div>
+ </div>
+</section>
+</div>
+
+<!-- ================= ASYK ATU GAME ================= -->
+<div class="view" id="v-oiyn">
+ <header class="band ghead orn-bg">
+  <div class="wrap">
+   <h2 data-t="gT"></h2><p data-t="gL"></p>
+   <div class="hud">
+    <div><span data-t="round"></span><b id="hR">0 / 10</b></div>
+    <div><span id="hP1n" data-t="pts"></span><b id="hS">0</b></div>
+    <div class="p2"><span id="hP2n"></span><b id="hS2">0</b></div>
+    <div><span data-t="correct"></span><b id="hC">0</b></div>
+    <div><span data-t="won"></span><span class="tray" id="tray"></span></div>
+   </div>
+  </div>
+ </header>
+ <section class="band">
+  <div class="wrap ggrid">
+   <div>
+    <div class="field earth" id="field"><div class="ring"></div><div class="line"></div><div id="aim" class="off"></div><div class="fmsg" id="fmsg"></div></div>
+    <div class="ctrl"><button class="gold" id="fire" disabled data-t="fire"></button><span class="small" style="align-self:center" data-t="fireHint"></span></div>
+   </div>
+   <aside class="gp" id="gp" aria-live="polite"></aside>
+  </div>
+ </section>
+</div>
+
+<!-- ================= KHAN TALAPAI ================= -->
+<div class="view" id="v-talapai">
+ <header class="band ghead orn-bg">
+  <div class="wrap">
+   <h2 data-t="tT"></h2><p data-t="tL"></p>
+   <div class="hud">
+    <div><span data-t="round"></span><b id="tR">0 / 5</b></div>
+    <div><span data-t="pts"></span><b id="tS">0</b></div>
+    <div><span data-t="tCollected"></span><b id="tC">0</b></div>
+    <div><span data-t="sBest"></span><b id="tB">0</b></div>
+   </div>
+  </div>
+ </header>
+ <section class="band">
+  <div class="wrap ggrid">
+   <div><div class="tfield earth" id="tfield"><div class="ring"></div><div class="fmsg" id="tmsg"></div></div></div>
+   <aside class="gp" id="tp" aria-live="polite"></aside>
+  </div>
+ </section>
+</div>
+
+<!-- ================= 30 SECONDS ================= -->
+<div class="view" id="v-jyldam">
+ <header class="band ghead orn-bg">
+  <div class="wrap"><h2 data-t="sT"></h2><p data-t="sL"></p></div>
+ </header>
+ <section class="band">
+  <div class="wrap spd">
+   <div>
+    <div class="spic earth" id="spic"></div>
+    <div class="tbar" style="margin-top:12px"><i id="sbar" style="width:100%"></i></div>
+   </div>
+   <div>
+    <div class="stats3"><div><span data-t="sTime"></span><b id="sTm">30</b></div><div><span data-t="sScore"></span><b id="sSc">0</b></div><div><span data-t="sBest"></span><b id="sBe">0</b></div></div>
+    <div id="sPanel"></div>
+   </div>
+  </div>
+ </section>
+</div>
+
+<!-- ================= COLLECTION ================= -->
+<div class="view" id="v-jinaq">
+ <header class="band ghead orn-bg">
+  <div class="wrap">
+   <h2 data-t="jT"></h2><p data-t="jL"></p>
+   <div class="jtop" style="margin-top:18px"><div><span class="small" style="color:#bcd3de" data-t="jPts"></span><div class="big" id="jPts">0</div><div class="jprog"><i id="jProg"></i></div><p class="small" style="color:#d8e8ef;margin-top:6px" id="jNext"></p></div></div>
+  </div>
+ </header>
+ <section class="band">
+  <div class="wrap">
+   <h3 data-t="jSakas" style="margin-bottom:14px"></h3>
+   <div class="sakas" id="sakas"></div>
+   <h3 data-t="jAch" style="margin:34px 0 14px"></h3>
+   <div class="achs" id="achs"></div>
+   <div class="ctrl" style="margin-top:26px"><button id="jReset" data-t="jReset"></button><span class="small" style="align-self:center" data-t="jNote"></span></div>
+  </div>
+ </section>
+</div>
+
+<footer class="band"><div class="wrap"><span data-t="foot"></span><span data-t="footSim"></span></div></footer>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="masc" id="masc"><button class="fig" id="mFig"></button><div class="bub" id="mBub" hidden><button class="x" id="mX" aria-label="×">×</button><small id="mName"></small><span id="mTxt"></span></div></div>
+<div class="modal" id="modal" hidden><div class="box" id="mbox"></div></div>
+
+<script src="asyk3d.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
